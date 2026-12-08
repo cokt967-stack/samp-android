@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    android:padding="24dp"
+    android:background="#1a1a1a">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SAMP Android"
+        android:textColor="#FFFFFF"
+        android:textSize="28sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="32dp"/>
+
+    <EditText
+        android:id="@+id/etNickname"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:hint="Nickname"
+        android:textColor="#FFF"
+        android:textColorHint="#888"
+        android:backgroundTint="#444"
+        android:paddingStart="12dp"
+        android:maxLength="24"
+        android:layout_marginBottom="12dp"/>
+
+    <EditText
+        android:id="@+id/etHost"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:hint="Server IP"
+        android:textColor="#FFF"
+        android:textColorHint="#888"
+        android:backgroundTint="#444"
+        android:paddingStart="12dp"
+        android:inputType="textUri"
+        android:layout_marginBottom="12dp"/>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:orientation="horizontal"
+        android:layout_marginBottom="12dp">
+
+        <EditText
+            android:id="@+id/etPort"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:hint="Port"
+            android:text="7777"
+            android:textColor="#FFF"
+            android:textColorHint="#888"
+            android:backgroundTint="#444"
+            android:paddingStart="12dp"
+            android:inputType="number"
+            android:layout_marginEnd="8dp"/>
+
+        <EditText
+            android:id="@+id/etPassword"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:hint="Password (opsional)"
+            android:textColor="#FFF"
+            android:textColorHint="#888"
+            android:backgroundTint="#444"
+            android:paddingStart="12dp"
+            android:inputType="textPassword"/>
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/btnConnect"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:text="CONNECT"
+        android:textSize="16sp"
+        android:textStyle="bold"/>
+
+</LinearLayout>
