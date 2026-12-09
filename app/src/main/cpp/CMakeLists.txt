@@ -3,7 +3,8 @@ project(sampclient)
 
 set(CMAKE_CXX_STANDARD 17)
 
-add_subdirectory(${CMAKE_SOURCE_DIR}/../../../../../raknet raknet_build)
+set(RAKNET_DIR ${CMAKE_CURRENT_SOURCE_DIR}/../../../../raknet)
+add_subdirectory(${RAKNET_DIR} ${CMAKE_BINARY_DIR}/raknet)
 
 add_library(sampclient SHARED
     jni_bridge.cpp
@@ -14,10 +15,10 @@ add_library(sampclient SHARED
 )
 
 target_include_directories(sampclient PRIVATE
-    ${CMAKE_SOURCE_DIR}
-    ${CMAKE_SOURCE_DIR}/network
-    ${CMAKE_SOURCE_DIR}/protocol
-    ${CMAKE_SOURCE_DIR}/../../../../../raknet/Source
+    ${CMAKE_CURRENT_SOURCE_DIR}
+    ${CMAKE_CURRENT_SOURCE_DIR}/network
+    ${CMAKE_CURRENT_SOURCE_DIR}/protocol
+    ${RAKNET_DIR}/Source
 )
 
 target_link_libraries(sampclient
