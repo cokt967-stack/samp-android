@@ -32,6 +32,7 @@ jobs:
           for f in auth.cpp auth.h chat.cpp chat.h; do mv_file $f $C/protocol; done
           for f in MainActivity.kt GameActivity.kt; do mv_file $f app/src/main/java/com/samp/client; done
           for f in activity_main.xml activity_game.xml; do mv_file $f app/src/main/res/layout; done
+          cp $C/samp_packets.h $C/protocol/samp_packets.h
           find app -type f | sort
 
       - name: Install NDK and CMake
