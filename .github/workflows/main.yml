@@ -18,6 +18,22 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: Fix file layout
+        run: |
+          mkdir -p app/src/main/cpp/network app/src/main/cpp/protocol app/src/main/java/com/samp/client app/src/main/res/layout
+          mv_file() {
+            [ -f "$2/$1" ] && return 0
+            src=$(find . -type f -name "$1" -not -path "./.git/*" | head -n1)
+            if [ -n "$src" ]; then mv "$src" "$2/$1"; echo "moved $1"; else echo "MISSING $1"; fi
+          }
+          C=app/src/main/cpp
+          for f in jni_bridge.cpp samp_client.cpp samp_client.h samp_packets.h; do mv_file $f $C; done
+          for f in raknet_wrapper.cpp raknet_wrapper.h; do mv_file $f $C/network; done
+          for f in auth.cpp auth.h chat.cpp chat.h; do mv_file $f $C/protocol; done
+          for f in MainActivity.kt GameActivity.kt; do mv_file $f app/src/main/java/com/samp/client; done
+          for f in activity_main.xml activity_game.xml; do mv_file $f app/src/main/res/layout; done
+          find app -type f | sort
+
       - name: Install NDK and CMake
         run: |
           SDKM=$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager
